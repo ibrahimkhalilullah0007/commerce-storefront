@@ -1255,3 +1255,102 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.journey {
+  padding: 40px 0 8px;
+  border-bottom: 1px solid var(--sand);
+}
+.journey h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+}
+.journeyWho {
+  margin: 0 0 28px;
+  max-width: 720px;
+  color: var(--muted);
+}
+.journeySteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0 0 32px;
+  list-style: none;
+}
+.journeySteps li {
+  border-top: 4px solid var(--sand);
+  padding-top: 16px;
+}
+.journeyNumber {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--terracotta);
+}
+.journeySteps h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+}
+.journeySteps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.page.hasCartBar {
+  padding-bottom: 128px;
+}
+.cartBar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  width: min(1120px, calc(100% - 32px));
+  transform: translateX(-50%);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+}
+.cartBarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+.helperText {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+@media (max-width: 560px) {
+  .cartBar {
+    bottom: 10px;
+    padding: 12px 14px;
+  }
+  .cartBarActions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .cartBarActions button {
+    flex: 1 1 auto;
+  }
+}
+.ghostButton.small {
+  min-height: 44px;
+  padding: 8px 16px;
+}

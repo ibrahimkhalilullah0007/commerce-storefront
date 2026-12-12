@@ -10,6 +10,18 @@ Source code: https://github.com/ibrahimkhalilullah0007/commerce-storefront
 
 Visitors browse twenty sample products across home, kitchen, care, tech and fitness categories, with every price shown in taka. They can search, filter, sort, open product detail, save favourites to a wishlist, build a cart and complete a guided sample checkout with clear validation at each step. The cart and wishlist stay saved in the browser after a refresh.
 
+## Customer journey
+
+For online shoppers in Bangladesh who want clear taka prices and payment on delivery, browsing a sample catalogue.
+
+1. Browse and filter: Search the sample products, then narrow by category, price, rating or offers and sort the results your way.
+2. Open a product: Read the detail notes, check the rating and stock, choose a quantity, or save it to your wishlist for later.
+3. Build your cart: Add items and adjust quantities in the cart drawer. Your cart and wishlist stay saved after a refresh.
+4. Check promo and delivery: Try sample promo code WELCOME10 for ten percent off, and see the delivery charge before you confirm. Delivery becomes free when the subtotal reaches Tk 3,000.
+5. Check out and confirm: Add delivery details, choose a payment option for delivery, review the total, then place the sample order. No real payment is taken.
+
+The interface shows when filters are on with a clear all option, keeps a sticky cart summary with the subtotal and free delivery progress in view while shopping, explains the phone and address fields, clears a field error as soon as that field is corrected, and confirms every cart removal.
+
 ## Key features
 
 1. A premium shop front with a summary header whose numbers are computed from the sample catalogue, including product count, category count, offer count, average rating and total sample reviews.
@@ -48,7 +60,7 @@ This project proves product thinking as well as coding skill. Filtering, sorting
 The code is split so the business rules can be read and tested without the interface.
 
 1. `src/data.ts` holds the typed sample catalogue. A product has a brand, category, price in taka, optional offer price, rating, review count, stock, description, detail notes and the colours and shape used to draw its artwork.
-2. `src/lib/shop.ts` holds the pure shop logic with no React in it: cart line changes with stock limits, cart totals, offer savings, promo discount, delivery charge by zone with the free delivery threshold, product filtering and sorting, catalogue summary numbers and mobile number validation.
+2. `src/lib/shop.ts` holds the pure shop logic with no React in it: cart line changes with stock limits, cart totals, offer savings, promo discount, delivery charge by zone with the free delivery threshold, product filtering and sorting, catalogue summary numbers mobile number validation, and that the How it works customer journey section renders with every step.
 3. `src/App.tsx` holds the screens and state: shop, product detail, wishlist, cart drawer, three step checkout and confirmation. It calls the logic module for every number it shows, so the interface never does its own maths.
 4. `src/styles.css` holds the design system: colour and shadow tokens, typography, cards, drawer, panels, focus states and the responsive breakpoints.
 5. Cart and wishlist state persist in browser storage under versioned keys, and stored lines are validated against the catalogue on load, so stale data can never break the page.
@@ -59,7 +71,7 @@ Honest limitations: the catalogue, stock and orders are sample data in the brows
 
 ## Tests
 
-Run `npm test` to run the Vitest unit tests. Twenty tests cover delivery charge zones and the free delivery threshold, promo discount and code checking, cart totals with savings and discount order, stock limits, quantity changes, combined filtering, sorting, catalogue summary numbers and mobile number validation.
+Run `npm test` to run the Vitest unit tests. Twenty one tests cover delivery charge zones and the free delivery threshold, promo discount and code checking, cart totals with savings and discount order, stock limits, quantity changes, combined filtering, sorting, catalogue summary numbers mobile number validation, and that the How it works customer journey section renders with every step.
 
 ## Sample data note
 

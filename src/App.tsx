@@ -60,6 +60,53 @@ function loadWishlist(): number[] {
   }
 }
 
+const journeySteps = [
+  {
+    title: "Browse and filter",
+    text: "Search the sample products, then narrow by category, price, rating or offers and sort the results your way.",
+  },
+  {
+    title: "Open a product",
+    text: "Read the detail notes, check the rating and stock, choose a quantity, or save it to your wishlist for later.",
+  },
+  {
+    title: "Build your cart",
+    text: "Add items and adjust quantities in the cart drawer. Your cart and wishlist stay saved after a refresh.",
+  },
+  {
+    title: "Check promo and delivery",
+    text: "Try sample promo code WELCOME10 for ten percent off, and see the delivery charge before you confirm. Delivery becomes free when the subtotal reaches Tk 3,000.",
+  },
+  {
+    title: "Check out and confirm",
+    text: "Add delivery details, choose a payment option for delivery, review the total, then place the sample order. No real payment is taken.",
+  },
+];
+
+function JourneySection() {
+  return (
+    <section className="journey" aria-labelledby="journeyTitle">
+      <p className="eyebrow">Customer journey</p>
+      <h2 id="journeyTitle">How it works</h2>
+      <p className="journeyWho">
+        For online shoppers in Bangladesh who want clear taka prices and payment on delivery, browsing a sample
+        catalogue.
+      </p>
+      <ol className="journeySteps">
+        {journeySteps.map((step, index) => (
+          <li key={step.title}>
+            <span className="journeyNumber" aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function Stars({ rating }: { rating: number }) {
   const full = Math.round(rating);
   return (
@@ -240,7 +287,28 @@ export default function App() {
   }
 
   function removeLine(productId: number) {
+    const product = PRODUCTS.find((item) => item.id === productId);
     setCart((current) => current.filter((line) => line.productId !== productId));
+    if (product) setNotice(product.name + " removed from your cart.");
+  }
+
+  const filtersActive =
+    query.trim() !== "" ||
+    category !== "All" ||
+    priceBand !== "all" ||
+    minRating > 0 ||
+    sort !== "featured" ||
+    onlyOffers ||
+    onlyWishlist;
+
+  function setField(key: string, value: string) {
+    setForm((current) => ({ ...current, [key]: value }));
+    setErrors((current) => {
+      if (!current[key]) return current;
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
   }
 
   function clearFilters() {
@@ -387,7 +455,7 @@ export default function App() {
   );
 
   return (
-    <div className="page">
+    <div className={view === "shop" && itemCount > 0 && !cartOpen ? "page hasCartBar" : "page"}>
       <header className="topbar">
         <button className="brand" onClick={() => setView("shop")} aria-label="Go to shop">
           <span className="brandMark">S</span>
@@ -477,6 +545,8 @@ export default function App() {
             </div>
           </section>
 
+          <JourneySection />
+
           <section className="toolbar" id="products" aria-label="Product filters">
             <label className="searchBox">
               <span>Search products</span>
@@ -537,8 +607,14 @@ export default function App() {
               <input type="checkbox" checked={onlyWishlist} onChange={(e) => setOnlyWishlist(e.target.checked)} />
               <span>Wishlist only</span>
             </label>
-            <span className="resultCount">
+            {filtersActive && (
+              <button className="ghostButton small" onClick={clearFilters}>
+                Clear all filters
+              </button>
+            )}
+            <span className="resultCount" aria-live="polite">
               {visible.length} of {PRODUCTS.length} products shown
+              {filtersActive ? " with filters on" : ""}
             </span>
           </div>
 
@@ -679,7 +755,7 @@ export default function App() {
                     <span>Full name</span>
                     <input
                       value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      onChange={(e) => setField("name", e.target.value)}
                       placeholder="Your name"
                       autoComplete="name"
                     />
@@ -689,29 +765,50 @@ export default function App() {
                     <span>Mobile number</span>
                     <input
                       value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      onChange={(e) => setField("phone", e.target.value)}
                       placeholder="01XXXXXXXXX"
                       inputMode="tel"
                       autoComplete="tel"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? "phoneError" : "phoneHelp"}
                     />
-                    {errors.phone && <small className="error">{errors.phone}</small>}
+                    {errors.phone ? (
+                      <small className="error" id="phoneError">
+                        {errors.phone}
+                      </small>
+                    ) : (
+                      <small className="helperText" id="phoneHelp">
+                        Eleven digits starting with 01, so the rider can reach you.
+                      </small>
+                    )}
                   </label>
                   <label>
                     <span>Delivery address</span>
                     <textarea
                       value={form.address}
-                      onChange={(e) => setForm({ ...form, address: e.target.value })}
+                      onChange={(e) => setField("address", e.target.value)}
                       placeholder="House, road and area"
                       rows={3}
+                      autoComplete="street-address"
+                      aria-invalid={Boolean(errors.address)}
+                      aria-describedby={errors.address ? "addressError" : "addressHelp"}
                     />
-                    {errors.address && <small className="error">{errors.address}</small>}
+                    {errors.address ? (
+                      <small className="error" id="addressError">
+                        {errors.address}
+                      </small>
+                    ) : (
+                      <small className="helperText" id="addressHelp">
+                        House, road and area is enough. Add a landmark in the order note if it helps.
+                      </small>
+                    )}
                   </label>
                   <div className="formGrid">
                     <label>
                       <span>City</span>
                       <input
                         value={form.city}
-                        onChange={(e) => setForm({ ...form, city: e.target.value })}
+                        onChange={(e) => setField("city", e.target.value)}
                         placeholder="Cumilla"
                       />
                       {errors.city && <small className="error">{errors.city}</small>}
@@ -759,7 +856,7 @@ export default function App() {
                     <span>Order note, optional</span>
                     <input
                       value={form.note}
-                      onChange={(e) => setForm({ ...form, note: e.target.value })}
+                      onChange={(e) => setField("note", e.target.value)}
                       placeholder="Anything the rider should know"
                     />
                   </label>
@@ -1010,6 +1107,28 @@ export default function App() {
           and reviews are sample data.
         </span>
       </footer>
+
+      {view === "shop" && itemCount > 0 && !cartOpen && (
+        <div className="cartBar" aria-label="Cart summary">
+          <span>
+            <strong>
+              {itemCount} {itemCount === 1 ? "item" : "items"}
+            </strong>{" "}
+            in your cart · Subtotal {taka(subtotal)}
+            {freeDeliveryGap > 0
+              ? " · Add " + taka(freeDeliveryGap) + " more for free delivery"
+              : " · Free delivery unlocked"}
+          </span>
+          <span className="cartBarActions">
+            <button className="ghostButton" onClick={() => setCartOpen(true)}>
+              View cart
+            </button>
+            <button className="primaryButton" onClick={goCheckout}>
+              Go to checkout
+            </button>
+          </span>
+        </div>
+      )}
     </div>
   );
 }
