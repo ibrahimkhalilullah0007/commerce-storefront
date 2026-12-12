@@ -415,7 +415,7 @@ export default function App() {
           >
             Wishlist <span>{wishlist.length}</span>
           </button>
-          <button className="cartButton" onClick={() => setCartOpen(true)}>
+          <button key={itemCount} className="cartButton" onClick={() => setCartOpen(true)}>
             Cart <span>{itemCount}</span>
           </button>
         </div>
