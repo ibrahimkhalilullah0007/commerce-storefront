@@ -426,3 +426,11 @@ export const PRODUCTS: Product[] = [
     shape: "bars",
   },
 ];
+
+export function productSlug(product: Product | string): string {
+  const name = typeof product === "string" ? product : product.name;
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

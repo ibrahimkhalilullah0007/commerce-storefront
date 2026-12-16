@@ -710,7 +710,7 @@ button {
   display: grid;
   grid-template-columns: 1.4fr 0.9fr;
   gap: 24px;
-  align-items: start;
+  align-items: flex-start;
   padding-top: 48px;
 }
 .panel {
@@ -1059,7 +1059,7 @@ button {
 .drawerHead {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: flex-start;
   gap: 16px;
   padding-bottom: 16px;
   border-bottom: 2px solid var(--ink);
@@ -1081,7 +1081,7 @@ button {
   display: grid;
   grid-template-columns: 56px 1fr auto;
   gap: 12px;
-  align-items: start;
+  align-items: flex-start;
   background: #fff;
   border: 1px solid var(--sand);
   border-radius: 16px;
@@ -1353,4 +1353,69 @@ button {
 .ghostButton.small {
   min-height: 44px;
   padding: 8px 16px;
+}
+
+.ghostButton {
+  text-decoration: none;
+}
+.productPage {
+  padding-top: 48px;
+}
+.productPageCard {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid var(--sand);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.productPageArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 96px;
+  font-weight: 700;
+}
+.productPageArt small {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+.productPageBody {
+  padding: 32px;
+}
+.productPageBody h1 {
+  margin: 0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.12;
+}
+.productPageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+@media (max-width: 820px) {
+  .productPageCard {
+    grid-template-columns: 1fr;
+  }
+  .productPageArt {
+    min-height: 240px;
+  }
+  .productPageBody {
+    padding: 24px 16px;
+  }
 }

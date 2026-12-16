@@ -1,5 +1,8 @@
+"use client";
+
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, PRODUCTS, type Category, type Product } from "./data";
+import { CATEGORIES, PRODUCTS, productSlug, type Category, type Product } from "./data";
 import {
   addLine,
   cartEntries,
@@ -215,8 +218,9 @@ export default function App() {
   const [onlyWishlist, setOnlyWishlist] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
   const [detailQty, setDetailQty] = useState(1);
-  const [cart, setCart] = useState<CartLine[]>(loadCart);
-  const [wishlist, setWishlist] = useState<number[]>(loadWishlist);
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [wishlist, setWishlist] = useState<number[]>([]);
+  const [storageLoaded, setStorageLoaded] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
@@ -235,12 +239,20 @@ export default function App() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  }, [cart]);
+    setCart(loadCart());
+    setWishlist(loadWishlist());
+    setStorageLoaded(true);
+  }, []);
 
   useEffect(() => {
+    if (!storageLoaded) return;
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }, [cart, storageLoaded]);
+
+  useEffect(() => {
+    if (!storageLoaded) return;
     localStorage.setItem(WISH_KEY, JSON.stringify(wishlist));
-  }, [wishlist]);
+  }, [wishlist, storageLoaded]);
 
   useEffect(() => {
     if (!notice) return;
@@ -987,6 +999,9 @@ export default function App() {
                 <button className="ghostButton" onClick={() => toggleWishlist(selected)}>
                   {wishlist.includes(selected.id) ? "Saved to wishlist" : "Save to wishlist"}
                 </button>
+                <Link className="ghostButton" href={"/products/" + productSlug(selected)}>
+                  Open the product page
+                </Link>
               </div>
             </div>
           </div>
